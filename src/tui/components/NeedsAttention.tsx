@@ -1,19 +1,22 @@
-import React from 'react';
-import { Box, Text } from 'ink';
-import { JiraIssue } from '@/types/jira';
-import { GitHubPullRequest } from '@/types/github';
-import { LocalRepoStatus } from '@/types/git';
+import React from "react";
+import { Box, Text } from "ink";
+import { JiraIssue } from "@/types/jira";
+import { GitHubPullRequest } from "@/types/github";
+import { LocalRepoStatus } from "@/types/git";
 
 export function NeedsAttention({
   reviewRequests,
   inProgressJira,
   dirtyRepos = [],
+  leftOffRepos = [],
 }: {
   reviewRequests: GitHubPullRequest[];
   inProgressJira: JiraIssue[];
   dirtyRepos?: LocalRepoStatus[];
+  leftOffRepos?: LocalRepoStatus[];
 }) {
-  const totalCount = reviewRequests.length + inProgressJira.length + dirtyRepos.length;
+  const activeLeftOff = dirtyRepos.length === 0 ? leftOffRepos.slice(0, 2) : [];
+  const totalCount = reviewRequests.length + inProgressJira.length + dirtyRepos.length + activeLeftOff.length;
   if (totalCount === 0) return null;
 
   return (
@@ -62,17 +65,30 @@ export function NeedsAttention({
               [Local Repo]
             </Text>
             <Text bold color="white">
-              {repo.name} ({repo.branch}):
+              {repo.group ? `[${repo.group}] ` : ""}{repo.name} ({repo.branch}):
             </Text>
             <Text color="yellow">
               {[
-                repo.staged && '+staged',
-                repo.unstaged && '*unstaged',
-                repo.untracked && '?untracked',
+                repo.staged && "+staged",
+                repo.unstaged && "*unstaged",
+                repo.untracked && "?untracked",
                 repo.stashed && `$stash(${repo.stashCount})`,
                 repo.ahead > 0 && `↑${repo.ahead}`,
                 repo.behind > 0 && `↓${repo.behind}`,
-              ].filter(Boolean).join(' ')}
+              ].filter(Boolean).join(" ")}
+            </Text>
+          </Box>
+        ))}
+        {activeLeftOff.map((repo) => (
+          <Box key={repo.path} gap={1}>
+            <Text bold color="cyan">
+              [Left Off]
+            </Text>
+            <Text bold color="white">
+              {repo.group ? `[${repo.group}] ` : ""}{repo.name} ({repo.branch}):
+            </Text>
+            <Text color="gray" wrap="truncate">
+              {repo.lastCommit?.message || "active session"}
             </Text>
           </Box>
         ))}

@@ -2,6 +2,18 @@ import React, { useState } from 'react';
 import { JiraIssue } from '@/types/jira';
 import { ExternalLink, Copy, Check } from 'lucide-react';
 
+const getStatusBadgeStyle = (category?: string) => {
+  switch (category) {
+    case 'In Progress':
+      return 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60';
+    case 'Done':
+      return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60';
+    case 'To Do':
+    default:
+      return 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60';
+  }
+};
+
 export function IssueCard({ issue }: { issue: JiraIssue }) {
   const [copied, setCopied] = useState(false);
 
@@ -16,8 +28,8 @@ export function IssueCard({ issue }: { issue: JiraIssue }) {
   return (
     <div className="group border border-neutral-200 dark:border-neutral-800 rounded-lg p-3 bg-white dark:bg-neutral-900 shadow-sm hover:border-blue-500 transition-colors">
       <div className="flex items-center justify-between gap-2 mb-1.5">
-        <div className="flex items-center gap-1.5">
-          <span className="font-semibold text-xs text-blue-600 dark:text-blue-400">{issue.key}</span>
+        <div className="flex items-center gap-1.5 flex-wrap min-w-0">
+          <span className="font-semibold text-xs text-blue-600 dark:text-blue-400 shrink-0">{issue.key}</span>
           <button
             onClick={handleCopy}
             title="Copy ticket key"
@@ -25,8 +37,17 @@ export function IssueCard({ issue }: { issue: JiraIssue }) {
           >
             {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
           </button>
+          {issue.status?.name && (
+            <span
+              className={`text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 ${getStatusBadgeStyle(
+                issue.status.category
+              )}`}
+            >
+              {issue.status.name}
+            </span>
+          )}
         </div>
-        <span className="text-[11px] px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 font-medium">
+        <span className="text-[11px] px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 font-medium shrink-0">
           {issue.issueType}
         </span>
       </div>

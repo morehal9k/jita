@@ -4,4 +4,8 @@ set -e
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 cd "$DIR"
 
-node ./bin/jita.js
+if [ ! -f ./bin/jita ] || [ cmd/jita/main.go -nt ./bin/jita ]; then
+  go build -o bin/jita cmd/jita/main.go
+fi
+
+exec ./bin/jita "$@"

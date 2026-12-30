@@ -16,20 +16,19 @@ export function Panel({
     <Box
       flexDirection="column"
       flexGrow={1}
-      flexBasis="50%"
       borderStyle={isActive ? 'double' : 'round'}
       borderColor={isActive ? 'blue' : 'gray'}
       paddingX={1}
-      minHeight={15}
+      height="100%"
     >
       <Box justifyContent="space-between" marginBottom={1}>
         <Text bold color={isActive ? 'blue' : 'white'}>
           {isActive ? '▶ ' : '  '}
           {title} ({count})
         </Text>
-        <Text color="gray">{isActive ? '[FOCUSED]' : '[Tab to focus]'}</Text>
+        <Text color="gray">{isActive ? '[FOCUSED]' : ''}</Text>
       </Box>
-      <Box flexDirection="column" flexGrow={1}>
+      <Box flexDirection="column" flexGrow={1} overflow="hidden">
         {children}
       </Box>
     </Box>
