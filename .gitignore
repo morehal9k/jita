@@ -1,6 +1,5 @@
-node_modules
-.next
-dist
+bin/jita
+dist/
 .env
 .env.local
 .env.*.local
