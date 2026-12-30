@@ -1,10 +1,7 @@
-node_modules
-.next
-dist
+bin/jita
+dist/
 .env
 .env.local
 .env.*.local
 .DS_Store
 *.log
-*.tsbuildinfo
-bin/jita
